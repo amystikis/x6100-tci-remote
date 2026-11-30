@@ -1,0 +1,31 @@
+[package]
+name = "x6100-remote"
+description = "Desktop remote controller for the Xiegu X6100 (TCI + panel server), iced GUI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "x6100-tci-remote"
+path = "src/main.rs"
+
+[dependencies]
+x6100-core.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+directories.workspace = true
+chrono.workspace = true
+hound.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+iced.workspace = true
+cpal.workspace = true
+interprocess.workspace = true
+rfd.workspace = true
+opener.workspace = true
+thiserror.workspace = true

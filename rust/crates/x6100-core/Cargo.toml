@@ -1,0 +1,30 @@
+[package]
+name = "x6100-core"
+description = "Protocol, client and fake-radio core of x6100-tci-remote (no GUI dependencies)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+rand.workspace = true
+hound.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+tempfile = "3"
+
+[[bin]]
+name = "fakeradio"
+path = "src/bin/fakeradio.rs"
