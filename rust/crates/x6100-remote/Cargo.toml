@@ -5,6 +5,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
+homepage = "https://github.com/amystikis/x6100-tci-remote"
 
 [[bin]]
 name = "x6100-tci-remote"
@@ -29,3 +30,29 @@ interprocess.workspace = true
 rfd.workspace = true
 opener.workspace = true
 thiserror.workspace = true
+
+# `cargo deb -p x6100-remote` (from rust/) builds the .deb; see README "Building a .deb".
+[package.metadata.deb]
+name = "x6100-tci-remote"
+maintainer = "Apostolis Mystikis (M7SVA) <164936959+amystikis@users.noreply.github.com>"
+copyright = "Apostolis Mystikis (M7SVA)"
+license-file = ["../../../LICENSE", "0"]
+section = "hamradio"
+priority = "optional"
+extended-description = """\
+A desktop app for the Xiegu X6100 and X6200 running the OpenX6X00 firmware \
+(https://openx6x00.org/). It works only with that firmware. It talks to the \
+radio's TCI WebSocket server to tune, change mode and filter, listen to the receiver \
+audio and (optionally, guarded) transmit, and to the radio's panel server for the \
+spectrum and waterfall, band plan, DX spots, status, CW decoder text, a CW tuner \
+indicator, the radio's key buttons (after pairing) and an OS-hotkey PTT command. \
+Native Rust build (iced GUI)."""
+# $auto covers linked libs (ALSA, libc); winit/wgpu dlopen the windowing and GPU libs, so list those explicitly.
+depends = "$auto, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libxcursor1, libxi6, libxrandr2, libegl1, libvulkan1"
+recommends = "mesa-vulkan-drivers"
+assets = [
+    ["target/release/x6100-tci-remote", "usr/bin/", "755"],
+    ["../../../packaging/x6100-tci-remote.desktop", "usr/share/applications/", "644"],
+    ["../../../packaging/x6100-tci-remote.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["../../../README.md", "usr/share/doc/x6100-tci-remote/", "644"],
+]
