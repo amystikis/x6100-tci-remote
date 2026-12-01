@@ -2392,6 +2392,7 @@ impl App {
                 text(self.clock.clone())
                     .size(32)
                     .font(MONO_SEMIBOLD)
+                    .shaping(iced::widget::text::Shaping::Advanced) // see widgets::label
                     .color(t.accent),
                 text("UTC").size(13).font(BOLD).color(t.muted),
             ]

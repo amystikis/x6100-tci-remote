@@ -60,6 +60,9 @@ pub(crate) fn label(
         font,
         align_x,
         align_y,
+        // Basic shaping takes the first face of the right weight, ignoring the family; on Windows that can be an
+        // installed icon font whose digits are boxes. Advanced shaping resolves the family (e.g. Consolas Bold).
+        shaping: iced::widget::text::Shaping::Advanced,
         ..Text::default()
     }
 }
